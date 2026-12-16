@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Mi Brillito ✨ | Nuestra Historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #110c14;
+      --bg-card: rgba(24, 17, 30, 0.78);
+      --gold: #f5b942;
+      --gold-light: #ffe08a;
+      --rose: #f28b9c;
+      --text-main: #fffaf5;
+      --text-muted: rgba(255, 250, 245, 0.78);
+      --border-glass: rgba(255, 224, 138, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #261830 0%, #0d0910 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Contenedor tipo app móvil */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      background: var(--bg-dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        height: 92dvh;
+        max-height: 860px;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    /* Partículas brillantes de fondo */
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 224, 138, 0.45), transparent),
+        radial-gradient(2px 2px at 80% 20%, rgba(242, 139, 156, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 45% 70%, rgba(255, 224, 138, 0.35), transparent),
+        radial-gradient(2px 2px at 75% 80%, rgba(255, 255, 255, 0.3), transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+
+    /* Barra superior: progreso + reproductor flotante */
+    .top-hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 14px 16px 10px;
+      background: linear-gradient(to bottom, rgba(13, 9, 16, 0.85) 0%, rgba(13, 9, 16, 0) 100%);
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .segment {
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .segment.active,
+    .segment.passed {
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      box-shadow: 0 0 8px rgba(245, 185, 66, 0.6);
+    }
+
+    /* Mini reproductor de audio */
+    .audio-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(24, 17, 30, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+    }
+
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #e88d67);
+      color: #1a1118;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 185, 66, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.92);
+    }
+
+    .audio-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .audio-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .audio-seek {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .audio-seek-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+
+    /* Ecualizador animado */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      padding-right: 4px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bars span:nth-child(1) { animation: eq 0.7s infinite ease-in-out alternate; }
+    .playing .eq-bars span:nth-child(2) { animation: eq 0.5s infinite ease-in-out alternate 0.2s; }
+    .playing .eq-bars span:nth-child(3) { animation: eq 0.8s infinite ease-in-out alternate 0.1s; }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* Contenedor de pantallas / capítulos */
+    .slides-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(24px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 5;
+    }
+
+    /* Portada (Slide 0) */
+    .slide-cover {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 84px 28px 90px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 185, 66, 0.18), transparent 60%),
+        linear-gradient(180deg, #1b1124 0%, #100b14 100%);
+    }
+
+    .glow-emblem {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.32) 0%, rgba(242, 139, 156, 0.1) 70%);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 22px;
+      box-shadow: 0 0 35px rgba(245, 185, 66, 0.28);
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.35rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fffaf5 20%, var(--gold-light) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-desc {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 330px;
+    }
+
+    .cta-start {
+      background: linear-gradient(135deg, var(--gold) 0%, #f0936b 100%);
+      color: #191018;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 185, 66, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-start:active {
+      transform: scale(0.96);
+    }
+
+    .headphone-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    /* Capítulos ilustrados (Slides 1-4) */
+    .chapter-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+      transform: scale(1);
+      transition: transform 9s ease-out;
+    }
+
+    .slide.active .chapter-art {
+      transform: scale(1.07);
+    }
+
+    /* Respaldo visual elegante si aún no se carga la foto */
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .fb-1 { background: linear-gradient(160deg, #3b1f3a 0%, #1a1120 100%); }
+    .fb-2 { background: linear-gradient(160deg, #5c2c35 0%, #1c1322 100%); }
+    .fb-3 { background: linear-gradient(160deg, #222942 0%, #140f1c 100%); }
+    .fb-4 { background: linear-gradient(160deg, #4a3222 0%, #16101b 100%); }
+
+    .chapter-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to top,
+        rgba(12, 8, 15, 0.97) 0%,
+        rgba(12, 8, 15, 0.82) 34%,
+        rgba(12, 8, 15, 0.15) 62%,
+        rgba(12, 8, 15, 0.45) 100%
+      );
+    }
+
+    .chapter-card {
+      position: relative;
+      z-index: 4;
+      margin: 0 16px 76px;
+      padding: 20px 20px 22px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .chapter-date {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.52rem;
+      line-height: 1.22;
+      color: #fffaf5;
+      margin-bottom: 8px;
+    }
+
+    .chapter-text {
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--text-muted);
+    }
+
+    /* Pantalla Final: Promesa + Vale Sorpresa (Slide 5) */
+    .slide-final {
+      justify-content: flex-start;
+      padding: 82px 18px 80px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at top right, rgba(245, 185, 66, 0.18), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(242, 139, 156, 0.15), transparent 55%),
+        #110c14;
+    }
+
+    .promise-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 18px 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .promise-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #fff6ea;
+    }
+
+    /* Ticket / Vale dorado interactivo */
+    .voucher-wrapper {
+      perspective: 1000px;
+      margin-top: 4px;
+    }
+
+    .voucher-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 22px 20px;
+      background: linear-gradient(135deg, #2b1d2e 0%, #1c1322 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(245, 185, 66, 0.18);
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .voucher-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 224, 138, 0.22), transparent);
+      transform: rotate(25deg);
+      animation: shimmer 3.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .voucher-locked .voucher-secret {
+      display: none;
+    }
+
+    .voucher-unlocked .voucher-cover {
+      display: none;
+    }
+
+    .voucher-unlocked {
+      background: linear-gradient(135deg, #382436 0%, #24172b 100%);
+      box-shadow: 0 14px 38px rgba(245, 185, 66, 0.32);
+    }
+
+    .voucher-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #191018;
+      background: var(--gold);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .voucher-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .voucher-detail {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .voucher-meta {
+      font-size: 0.75rem;
+      color: var(--gold);
+      border-top: 1px dashed rgba(255, 224, 138, 0.35);
+      padding-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #25d366 0%, #1ebe5d 100%);
+      color: #0b1f12;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Controles inferiores de navegación */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 12px 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(to top, rgba(12, 8, 15, 0.95) 40%, rgba(12, 8, 15, 0) 100%);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #f0936b);
+      color: #191018;
+      border: none;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .step-indicator {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Aviso sutil si falta el MP3 */
+    .toast {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(30, 20, 38, 0.95);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      padding: 8px 14px;
+      border-radius: 99px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell" id="app">
+    <div class="sparkles"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Audio de la canción generada con IA -->
+    <audio id="bg-music" src="cancion.mp3" preload="auto" loop></audio>
+
+    <div class="toast" id="toast">Coloca "cancion.mp3" junto a este archivo para oírla 🎵</div>
+
+    <!-- Barra superior con progreso y reproductor -->
+    <header class="top-hud">
+      <div class="progress-segments" id="progress-segments">
+        <div class="segment active"></div>
+        <div class="segment"></div>
+        <div class="segment"></div>
+        <div class="segment"></div>
+        <div class="segment"></div>
+        <div class="segment"></div>
+      </div>
+
+      <div class="audio-pill" id="audio-pill">
+        <button class="play-btn" id="play-btn" aria-label="Reproducir o pausar canción">
+          <svg id="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <div class="audio-info">
+          <div class="audio-title-row">
+            <span class="audio-title">Nuestra Canción — Mi Brillito</span>
+            <span class="audio-time" id="audio-time">0:00</span>
+          </div>
+          <div class="audio-seek" id="audio-seek">
+            <div class="audio-seek-fill" id="audio-seek-fill"></div>
+          </div>
+        </div>
+
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pantallas de la historia -->
+    <div class="slides-wrapper" id="slides-wrapper">
+
+      <!-- SLIDE 0: PORTADA -->
+      <section class="slide slide-cover active" data-step="0">
+        <div class="glow-emblem">✨</div>
+        <span class="eyebrow">Celebrando un mes más juntos</span>
+        <h1 class="cover-title">Para Mi Brillito</h1>
+        <p class="cover-desc">
+          Preparé este pequeño rincón con nuestra canción y cuatro escenas de nuestra historia para recordarte cuánto te amo.
+        </p>
+        <button class="cta-start" id="start-btn">Abrir nuestra historia ✨</button>
+        <p class="headphone-hint">🎧 Ponte audífonos para vivirlo completo</p>
+      </section>
+
+      <!-- SLIDE 1: CAPÍTULO 1 -->
+      <section class="slide" data-step="1">
+        <div class="art-fallback fb-1"></div>
+        <img class="chapter-art" src="cap1.jpg" alt="Diciembre 2023 bailando juntos" onerror="this.style.display='none'">
+        <div class="chapter-gradient"></div>
+        <article class="chapter-card">
+          <span class="chapter-date">Capítulo I • Diciembre 2023</span>
+          <h2 class="chapter-title">Donde empezó la magia</h2>
+          <p class="chapter-text">
+            Todo comenzó entre salidas, risas y pasos de baile sin mirar el reloj. Sin darme cuenta, en cada charla y en tu sonrisa estaba empezando mi historia favorita.
+          </p>
+        </article>
+      </section>
+
+      <!-- SLIDE 2: CAPÍTULO 2 -->
+      <section class="slide" data-step="2">
+        <div class="art-fallback fb-2"></div>
+        <img class="chapter-art" src="cap2.jpg" alt="16 de enero de 2024 en Tumaco" onerror="this.style.display='none'">
+        <div class="chapter-gradient"></div>
+        <article class="chapter-card">
+          <span class="chapter-date">Capítulo II • 16 de Enero de 2024</span>
+          <h2 class="chapter-title">Frente al mar de Tumaco</h2>
+          <p class="chapter-text">
+            Con la brisa del mar como testigo, nos hicimos novios. Ese día entendí que tomar tu mano era la mejor decisión que podía tomar en la vida.
+          </p>
+        </article>
+      </section>
+
+      <!-- SLIDE 3: CAPÍTULO 3 -->
+      <section class="slide" data-step="3">
+        <div class="art-fallback fb-3"></div>
+        <img class="chapter-art" src="cap3.jpg" alt="En casa a pesar de la distancia" onerror="this.style.display='none'">
+        <div class="chapter-gradient"></div>
+        <article class="chapter-card">
+          <span class="chapter-date">Capítulo III • Siempre Conectados</span>
+          <h2 class="chapter-title">Mi hogar eres tú</h2>
+          <p class="chapter-text">
+            No importa cuántos kilómetros marque la distancia: basta escucharte o verte en la pantalla para sentir paz, abrigo y la certeza de estar en casa.
+          </p>
+        </article>
+      </section>
+
+      <!-- SLIDE 4: CAPÍTULO 4 -->
+      <section class="slide" data-step="4">
+        <div class="art-fallback fb-4"></div>
+        <img class="chapter-art" src="cap4.jpg" alt="Construyendo nuestro futuro juntos" onerror="this.style.display='none'">
+        <div class="chapter-gradient"></div>
+        <article class="chapter-card">
+          <span class="chapter-date">Capítulo IV • Hoy y Siempre</span>
+          <h2 class="chapter-title">Construyendo nuestro futuro</h2>
+          <p class="chapter-text">
+            Admiro cada paso que das y cada meta que conquistas. Aquí sigo a tu lado, celebrando un mes más y soñando con todo lo que vamos a lograr juntos.
+          </p>
+        </article>
+      </section>
+
+      <!-- SLIDE 5: PROMESA Y VALE SORPRESA -->
+      <section class="slide slide-final" data-step="5">
+        <div class="promise-box">
+          <span class="eyebrow" style="margin-bottom: 10px;">Mi promesa para ti</span>
+          <p class="promise-quote">
+            «Agradezco tenerte en mi vida, porque incluso en la distancia me haces sentir en casa. Te prometo seguir eligiéndote, acompañarte en tus sueños y construir contigo ese futuro que tanto anhelamos». ❤️
+          </p>
+        </div>
+
+        <div class="voucher-wrapper">
+          <div class="voucher-card voucher-locked" id="voucher-card">
+            <!-- Vista antes de abrir -->
+            <div class="voucher-cover">
+              <span class="voucher-badge">Regalo Desbloqueable 🎁</span>
+              <h3 class="voucher-heading">Tienes un Vale Sorpresa</h3>
+              <p class="voucher-detail">
+                Porque este detalle no termina en la pantalla... toca esta tarjeta dorada para revelar tu regalo.
+              </p>
+              <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 600;">✨ Tocar para abrir ✨</span>
+            </div>
+
+            <!-- Vista al desbloquear -->
+            <div class="voucher-secret">
+              <span class="voucher-badge">Vale Oficial • Sin Fecha de Vencimiento</span>
+              <h3 class="voucher-heading">Una Cita Inolvidable Juntos</h3>
+              <p class="voucher-detail">
+                Válido por tu comida o postre favorito, una salida especial planeada para ti y todos los abrazos pendientes de este mes.
+              </p>
+              <div class="voucher-meta">
+                Exclusivo para: <strong>Mi Brillito</strong> • Válido cuando tú digas
+              </div>
+              <a class="wa-btn" id="wa-redeem" href="#" target="_blank" rel="noopener">
+                <span>Reclamar mi vale por WhatsApp ❤️</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Navegación inferior -->
+    <nav class="bottom-nav hidden" id="bottom-nav">
+      <button class="nav-btn" id="prev-btn">← Anterior</button>
+      <span class="step-indicator" id="step-indicator">1 / 5</span>
+      <button class="nav-btn primary" id="next-btn">Siguiente →</button>
+    </nav>
+  </main>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN PERSONALIZABLE (OPCIONAL)
+    // ==========================================
+    // Si quieres que el botón de WhatsApp abra directamente tu chat,
+    // escribe tu número con código de país sin "+" (ej. "573001234567").
+    // Si lo dejas vacío "", se abrirá WhatsApp para que ella elija tu contacto.
+    const TU_NUMERO_WHATSAPP = "";
+    const MENSAJE_WHATSAPP = "¡Acabo de abrir nuestra historia y nuestra canción! 😍✨ Acepto mi vale sorpresa, mi amor ❤️";
+
+    // ==========================================
+    // LÓGICA DE NAVEGACIÓN Y AUDIO
+    // ==========================================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const segments = Array.from(document.querySelectorAll('.segment'));
+    const bottomNav = document.getElementById('bottom-nav');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const stepIndicator = document.getElementById('step-indicator');
+    const startBtn = document.getElementById('start-btn');
+
+    const audio = document.getElementById('bg-music');
+    const audioPill = document.getElementById('audio-pill');
+    const playBtn = document.getElementById('play-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const audioTime = document.getElementById('audio-time');
+    const audioSeek = document.getElementById('audio-seek');
+    const audioSeekFill = document.getElementById('audio-seek-fill');
+    const toast = document.getElementById('toast');
+
+    let currentIndex = 0;
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function showToast(msg) {
+      if (msg) toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3600);
+    }
+
+    function updatePlayUI(isPlaying) {
+      if (isPlaying) {
+        audioPill.classList.add('playing');
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'block';
+      } else {
+        audioPill.classList.remove('playing');
+        iconPlay.style.display = 'block';
+        iconPause.style.display = 'none';
+      }
+    }
+
+    async function tryPlayAudio() {
+      try {
+        await audio.play();
+        updatePlayUI(true);
+      } catch (err) {
+        updatePlayUI(false);
+        showToast('Asegúrate de guardar el audio como "cancion.mp3" 🎵');
+      }
+    }
+
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        tryPlayAudio();
+      } else {
+        audio.pause();
+        updatePlayUI(false);
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+      audioSeekFill.style.width = `${pct}%`;
+      audioTime.textContent = formatTime(audio.currentTime);
+    });
+
+    audioSeek.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!audio.duration) return;
+      const rect = audioSeek.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+      });
+
+      segments.forEach((seg, i) => {
+        seg.classList.toggle('active', i === currentIndex);
+        seg.classList.toggle('passed', i < currentIndex);
+      });
+
+      if (currentIndex === 0) {
+        bottomNav.classList.add('hidden');
+      } else {
+        bottomNav.classList.remove('hidden');
+        stepIndicator.textContent = `${currentIndex} / ${slides.length - 1}`;
+        prevBtn.disabled = false;
+        if (currentIndex === slides.length - 1) {
+          nextBtn.style.visibility = 'hidden';
+        } else {
+          nextBtn.style.visibility = 'visible';
+          nextBtn.textContent = currentIndex === slides.length - 2 ? 'Sorpresa 🎁' : 'Siguiente →';
+        }
+      }
+    }
+
+    startBtn.addEventListener('click', () => {
+      tryPlayAudio();
+      goToSlide(1);
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Navegación táctil (deslizar izquierda/derecha)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const appShell = document.getElementById('app');
+
+    appShell.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    appShell.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0 && currentIndex < slides.length - 1) {
+          if (currentIndex === 0) tryPlayAudio();
+          goToSlide(currentIndex + 1);
+        } else if (dx > 0 && currentIndex > 0) {
+          goToSlide(currentIndex - 1);
+        }
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // VALE SORPRESA + CONFETI DORADO
+    // ==========================================
+    const voucherCard = document.getElementById('voucher-card');
+    const waRedeem = document.getElementById('wa-redeem');
+
+    const encodedMsg = encodeURIComponent(MENSAJE_WHATSAPP);
+    waRedeem.href = TU_NUMERO_WHATSAPP
+      ? `https://wa.me/${TU_NUMERO_WHATSAPP}?text=${encodedMsg}`
+      : `https://wa.me/?text=${encodedMsg}`;
+
+    let voucherOpened = false;
+    voucherCard.addEventListener('click', () => {
+      if (!voucherOpened) {
+        voucherOpened = true;
+        voucherCard.classList.remove('voucher-locked');
+        voucherCard.classList.add('voucher-unlocked');
+        launchConfetti();
+      }
+    });
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = appShell.offsetWidth;
+      canvas.height = appShell.offsetHeight;
+
+      const colors = ['#f5b942', '#ffe08a', '#f28b9c', '#ffffff', '#ff9a76'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.55,
+        vx: (Math.random() - 0.5) * 9,
+        vy: (Math.random() - 0.85) * 11,
+        size: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10,
+        alpha: 1
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        particles.forEach((p) => {
+          if (p.alpha <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28; // gravedad suave
+          p.rotation += p.vRot;
+          p.alpha -= 0.012;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+
+        if (alive) requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+  </script>
+</body>
+</html>
