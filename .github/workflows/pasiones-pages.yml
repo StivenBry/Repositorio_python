@@ -9,7 +9,6 @@ on:
     paths:
       - 'pasiones-en-pantalla/**'
       - 'terapias.html'
-      - 'brillito/**'
       - '.github/workflows/pasiones-pages.yml'
   workflow_dispatch:
 
@@ -40,11 +39,6 @@ jobs:
 
       - name: Copiar terapias.html
         run: cp terapias.html docs/terapias.html
-
-      - name: Copiar brillito
-        run: |
-          mkdir -p docs/brillito
-          cp -r brillito/. docs/brillito/
 
       - name: Guardar el sitio en /docs
         run: |
